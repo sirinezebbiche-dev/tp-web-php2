@@ -1,0 +1,241 @@
+/* Slide 1 : règles générales de mise en page. */
+:root {
+    --blue: #2c86b9;
+    --dark-blue: #1e668f;
+    --green: #4fae49;
+    --red: #e33d45;
+    --gold: #d8a600;
+    --text: #263238;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: #f5f7fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.index-page {
+    background: #f5f7fa;
+}
+
+.app {
+    width: min(990px, calc(100% - 32px));
+    background: white;
+    border: 1px solid #dfe4e8;
+    padding: 0;
+}
+
+.toolbar,
+.controls,
+.formActions,
+.inlineAddForm {
+    display: flex;
+    gap: 10px;
+}
+
+.toolbar {
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.controls {
+    justify-content: flex-end;
+    margin-top: 0;
+    padding: 16px;
+}
+
+.message {
+    margin: -8px 16px 16px;
+    color: #26713a;
+    text-align: right;
+}
+
+.inlineAddForm {
+    align-items: center;
+    gap: 5px;
+    min-height: 60px;
+    padding: 12px;
+}
+
+.inlineAddForm label {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.inlineAddForm input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+}
+
+.inlineAddForm .button {
+    flex-shrink: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: var(--blue);
+    color: white;
+}
+
+.index-page thead {
+    background: #0787b8;
+}
+
+th,
+td {
+    border: 1px solid #d9dfe3;
+    padding: 10px;
+}
+
+.index-page th:first-child,
+.index-page td:first-child,
+.index-page th:nth-child(4),
+.index-page td:nth-child(4) {
+    width: 10%;
+}
+
+.index-page .row:nth-child(even) {
+    background: #fff;
+}
+
+.index-page .summary {
+    background: #eee;
+    border: 1px solid #d9dfe3;
+    border-top: 0;
+    color: #555;
+    margin-top: 0;
+    padding: 12px;
+}
+
+.index-page .summary strong {
+    font-weight: 400;
+}
+
+.index-page .col_text {
+    width: 35%;
+}
+
+.index-page .col_chkbox {
+    text-align: center;
+    width: 10%;
+}
+
+.index-page .button {
+    border-radius: 0;
+    padding: 8px;
+}
+
+.index-page .add {
+    background: #00b51e;
+}
+
+.index-page .delete {
+    background: #f00;
+}
+
+.index-page .console {
+    background: #c69200;
+}
+
+@media (max-width: 680px) {
+    .inlineAddForm {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .inlineAddForm .button {
+        grid-column: 2;
+    }
+}
+
+.col_number {
+    text-align: center;
+}
+
+.col_text {
+    text-align: left;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 8px 4px;
+}
+
+.button {
+    border: 0;
+    border-radius: 3px;
+    color: white;
+    cursor: pointer;
+    display: inline-block;
+    font: 700 14px Arial, sans-serif;
+    padding: 9px 16px;
+    text-decoration: none;
+}
+
+.add {
+    background: var(--green);
+}
+
+.delete {
+    background: var(--red);
+}
+
+.console,
+.cancel {
+    background: var(--gold);
+}
+
+.formPage,
+.jsonPage {
+    background: white;
+    border: 1px solid #dfe4e8;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+}
+
+.personForm {
+    width: min(440px, calc(100vw - 64px));
+    display: grid;
+    gap: 12px;
+}
+
+.personForm input {
+    width: 100%;
+    border: 1px solid #adb7bd;
+    border-radius: 3px;
+    font-size: 16px;
+    padding: 9px;
+}
+
+.formActions {
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.jsonPage {
+    width: min(720px, calc(100% - 32px));
+}
+
+#jsonOutput {
+    min-height: 240px;
+    background: #17212b;
+    color: #d7e9f7;
+    overflow: auto;
+    padding: 16px;
+}
